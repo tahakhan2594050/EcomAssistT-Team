@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – EcomAssist</title>
+  <link rel="icon" type="image/png" href="../images/dark (2).png" />
+  <script>
+    (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('ecom-theme') || 'dark'); })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+      <img src="../images/dark (2).png" alt="EcomAssist" class="logo-dark" />
+    </a>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+      <a href="../index.html" class="btn btn-outline" style="padding:10px 22px;font-size:14px;">← Back to Home</a>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH LAYOUT -->
+<div class="auth-page">
+
+  <!-- ── Left branding panel ── -->
+  <div class="auth-left">
+    <div class="auth-blob auth-blob-1"></div>
+    <div class="auth-blob auth-blob-2"></div>
+    <div class="auth-left-inner">
+      <div class="auth-brand-label">EcomAssist Platform</div>
+      <h1 class="auth-headline">
+        Grow Your Store<br/>with <span class="gradient-text">AI Power</span>
+      </h1>
+      <p class="auth-tagline">
+        Sign in to access your AI listing optimizer, VA dashboard, and performance insights — all in one place.
+      </p>
+      <div class="auth-features">
+        <div class="auth-feat">
+          <div class="auth-feat-icon">📊</div>
+          <div>
+            <div class="auth-feat-title">AI Listing Scores</div>
+            <div class="auth-feat-sub">Instant analysis across 20+ factors</div>
+          </div>
+        </div>
+        <div class="auth-feat">
+          <div class="auth-feat-icon">👥</div>
+          <div>
+            <div class="auth-feat-title">VA Management</div>
+            <div class="auth-feat-sub">Track your virtual assistant team</div>
+          </div>
+        </div>
+        <div class="auth-feat">
+          <div class="auth-feat-icon">🚀</div>
+          <div>
+            <div class="auth-feat-title">Sales Analytics</div>
+            <div class="auth-feat-sub">Monitor growth across platforms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right form panel ── -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- Logo on mobile -->
+      <div class="auth-mobile-logo">
+        <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+        <img src="../images/dark (2).png" alt="EcomAssist" class="logo-dark" />
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <form id="loginForm" class="auth-form">
+
+        <div class="auth-form-header">
+          <h2>Welcome back</h2>
+          <p>Enter your credentials to continue</p>
+        </div>
+
+        <div id="loginMsg" class="auth-msg" style="display:none;"></div>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">
+            <span>Password</span>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader" style="display:none;">⏳</span>
+        </button>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <button type="button" class="switch-tab" data-target="register">Create one</button>
+        </p>
+
+      </form>
+
+      <!-- ── REGISTER FORM ── -->
+      <form id="registerForm" class="auth-form" style="display:none;">
+
+        <div class="auth-form-header">
+          <h2>Create account</h2>
+          <p>Start optimizing your listings today</p>
+        </div>
+
+        <div id="registerMsg" class="auth-msg" style="display:none;"></div>
+
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="regName" placeholder="Your full name" required autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Min. 8 characters" required autocomplete="new-password" />
+            <button type="button" class="toggle-pw" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader" style="display:none;">⏳</span>
+        </button>
+
+        <p class="auth-switch">
+          Already have an account?
+          <button type="button" class="switch-tab" data-target="login">Sign in</button>
+        </p>
+
+      </form>
+
+    </div>
+  </div>
+
+</div><!-- /auth-page -->
+
+<script src="../js/script.js"></script>
+<script type="module" src="../js/auth.js"></script>
+</body>
+</html>
+
+
+
