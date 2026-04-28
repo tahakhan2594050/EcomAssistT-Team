@@ -1,0 +1,184 @@
+/* ============================================
+   EcomAssist - About Page Styles
+   ============================================ */
+
+.page-hero {
+  padding: 160px 0 100px;
+  background: var(--bg);
+  text-align: center;
+}
+
+[data-theme="dark"] .page-hero { background: var(--bg); }
+
+.page-hero .section-title {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  margin-bottom: 16px;
+}
+
+/* ── Team Grid — 4 columns ────────────────── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+
+/* ── Team Card — vertical profile card ───── */
+.team-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(79,70,229,0.3);
+}
+
+/* ── Photo area fills top of card ─────────── */
+.team-slab {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  background: var(--bg3);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* number badge hidden */
+.team-slab-num { display: none; }
+
+/* photo fills the entire slab */
+.team-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.team-card:hover .team-avatar img { transform: scale(1.05); }
+
+/* subtle gradient at bottom of photo */
+.team-slab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Info section below photo ─────────────── */
+.team-info {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 2px solid var(--primary);
+}
+
+.team-info h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 3px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.team-role {
+  display: block;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.team-divider {
+  width: 20px;
+  height: 2px;
+  background: var(--glass-border);
+  margin-bottom: 8px;
+}
+
+.team-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.team-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.team-tags span {
+  background: rgba(79,70,229,0.06);
+  border: 1px solid rgba(79,70,229,0.15);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  transition: var(--transition);
+}
+
+.team-card:hover .team-tags span {
+  background: rgba(79,70,229,0.1);
+  border-color: rgba(79,70,229,0.3);
+}
+
+[data-theme="dark"] .team-card  { background: var(--bg2); }
+[data-theme="dark"] .team-slab  { background: var(--bg3); }
+
+/* ── CTA ──────────────────────────────────── */
+.cta-section { background: var(--bg2); }
+[data-theme="dark"] .cta-section { background: var(--bg2); }
+
+.btn-lg { padding: 14px 40px; font-size: 15px; }
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 1024px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .team-slab  { height: 200px; }
+  .page-hero  { padding: 120px 0 70px; }
+}
+
+@media (max-width: 400px) {
+  .team-grid { grid-template-columns: 1fr; }
+}
