@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant – EcomAssist</title>
+  <link rel="icon" type="image/png" href="../images/2CON (1).png" />
+  <script>
+    (function(){
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('ecom-theme') || 'dark');
+      // Route guard — redirect to login if not authenticated
+      if (!localStorage.getItem('ecom-token')) {
+        sessionStorage.setItem('ecom-redirect', window.location.href);
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/ai.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">
+        <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+        <img src="../images/dark (2).png"  alt="EcomAssist" class="logo-dark"  />
+      </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-assistant.html">AI Assistant</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+      <a href="login.html" class="btn btn-primary nav-cta-btn">Try AI Free</a>
+      <a href="login.html" class="btn btn-outline nav-cta-btn" style="padding:10px 22px;font-size:14px;">Sign In</a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="ai-assistant.html">AI Assistant</a>
+  <a href="services.html">Services</a>
+  <a href="login.html" class="btn btn-primary">Try AI Free</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero-ai bg-animated">
+  <div class="container text-center">
+    <div class="section-label fade-up">🤖 AI-Powered Tool</div>
+    <h1 class="section-title fade-up delay-1">
+      Listing <span class="gradient-text">Analyzer & Optimizer</span>
+    </h1>
+    <p class="section-subtitle fade-up delay-2" style="margin:0 auto;">
+      Paste your Amazon or Noon listing details below. Our AI will score it, find issues, and generate an optimized version — instantly.
+    </p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="section ai-dashboard">
+  <div class="container">
+    <div class="dashboard-layout">
+
+      <!-- Input Panel -->
+      <div class="input-panel fade-left">
+        <div class="panel-header">
+          <div class="panel-dot dot-red"></div>
+          <div class="panel-dot dot-yellow"></div>
+          <div class="panel-dot dot-green"></div>
+          <span class="panel-title">Listing Input</span>
+        </div>
+
+        <div id="aiError" class="ai-error" style="display:none;"></div>
+
+        <div class="form-group">
+          <label for="productTitle">Product Title *</label>
+          <input type="text" id="productTitle" placeholder="e.g. Wireless Bluetooth Headphones with Noise Cancellation" maxlength="300" />
+          <div class="char-count"><span id="titleCount">0</span>/300</div>
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Category</label>
+          <select id="productCategory">
+            <option value="">Select a category...</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing & Fashion</option>
+            <option value="home">Home & Kitchen</option>
+            <option value="beauty">Beauty & Personal Care</option>
+            <option value="sports">Sports & Outdoors</option>
+            <option value="toys">Toys & Games</option>
+            <option value="books">Books</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="productDesc">Product Description</label>
+          <textarea id="productDesc" placeholder="Paste your full product description here..." rows="8"></textarea>
+          <div class="char-count"><span id="descCount">0</span> characters</div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="analyzeBtn">
+          <span>🔍</span> Analyze Listing
+        </button>
+
+        <div class="ai-tips">
+          <div class="tip-item">💡 Tip: Include your main keyword in the first 80 characters of the title</div>
+          <div class="tip-item">💡 Tip: Descriptions over 500 characters rank significantly better</div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel">
+
+        <!-- Loading -->
+        <div id="loadingSection" class="loading-section" style="display:none;">
+          <div class="spinner-wrap">
+            <div class="spinner"></div>
+            <div class="spinner-ring"></div>
+          </div>
+          <h3 class="gradient-text">Analyzing Your Listing...</h3>
+          <p>Running 20+ optimization checks</p>
+          <div class="loading-steps">
+            <div class="ls-item active" id="ls1">✓ Checking title structure</div>
+            <div class="ls-item" id="ls2">⏳ Analyzing keywords</div>
+            <div class="ls-item" id="ls3">⏳ Scoring description</div>
+            <div class="ls-item" id="ls4">⏳ Generating suggestions</div>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🤖</div>
+          <h3>Ready to Analyze</h3>
+          <p>Fill in your listing details on the left and click "Analyze Listing" to get your AI-powered optimization report.</p>
+          <div class="empty-features">
+            <div class="ef-item"><span>📊</span> Listing Score</div>
+            <div class="ef-item"><span>⚠️</span> Issue Detection</div>
+            <div class="ef-item"><span>💡</span> AI Suggestions</div>
+            <div class="ef-item"><span>✨</span> Optimized Copy</div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsSection" style="display:none;">
+
+          <!-- Score Card -->
+          <div class="result-card score-card fade-up">
+            <div class="score-left">
+              <div class="score-circle">
+                <svg viewBox="0 0 120 120" class="score-svg">
+                  <circle cx="60" cy="60" r="50" class="score-track"/>
+                  <circle cx="60" cy="60" r="50" class="score-fill" id="scoreCircle"/>
+                </svg>
+                <div class="score-inner">
+                  <span id="scoreValue" class="score-num">—</span>
+                  <span class="score-denom">/100</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-right">
+              <h3>Listing Score</h3>
+              <div class="score-bar-wrap">
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" id="scoreBar"></div>
+                </div>
+                <span id="scoreLabel" class="score-label">—</span>
+              </div>
+              <p class="score-desc">Based on title quality, description depth, keyword usage, and category relevance.</p>
+            </div>
+          </div>
+
+          <!-- Issues -->
+          <div class="result-card fade-up delay-1">
+            <h3 class="card-title">⚠️ Issues Found</h3>
+            <ul id="issuesList" class="issues-list"></ul>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="result-card fade-up delay-2">
+            <h3 class="card-title">💡 AI Suggestions</h3>
+            <ul id="suggestionsList" class="suggestions-list"></ul>
+          </div>
+
+          <!-- Before / After -->
+          <div class="before-after fade-up delay-3">
+            <div class="ba-card ba-before">
+              <div class="ba-label">Before</div>
+              <h4>Original Title</h4>
+              <p id="beforeTitle" class="ba-text"></p>
+              <h4 style="margin-top:16px;">Original Description</h4>
+              <p id="beforeDesc" class="ba-text"></p>
+            </div>
+            <div class="ba-card ba-after">
+              <div class="ba-label">After ✨</div>
+              <h4>Optimized Title</h4>
+              <p id="afterTitle" class="ba-text gradient-text"></p>
+              <h4 style="margin-top:16px;">Optimized Description</h4>
+              <pre id="afterDesc" class="ba-text ba-pre"></pre>
+            </div>
+          </div>
+
+          <!-- Copy Button -->
+          <div class="copy-section fade-up delay-4">
+            <button class="btn btn-primary" id="copyBtn">📋 Copy Optimized Text</button>
+          </div>
+
+          <!-- VA CTA -->
+          <div class="va-cta-card fade-up">
+            <div class="va-cta-content">
+              <div class="va-cta-icon">👥</div>
+              <div>
+                <h3>Need help implementing this?</h3>
+                <p>Our expert VAs will apply these optimizations to your live listings — and manage everything else too.</p>
+              </div>
+            </div>
+            <a href="services.html" class="btn btn-accent">Get VA Support →</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+          <img src="../images/dark (2).png"  alt="EcomAssist" class="logo-dark"  />
+        </div>
+        <p>AI-powered listing optimization and expert virtual assistant services for Amazon and Noon sellers.</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/share/189Ni6rwu5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ecom_assist?igsh=MXU0NHV0b2s1dXozbg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCILcGgYy5WKiaVl1vzWjqwQ" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="ai-assistant.html">AI Assistant</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Listing Optimization</a></li>
+          <li><a href="services.html">Customer Support</a></li>
+          <li><a href="services.html">Order Management</a></li>
+          <li><a href="services.html">Product Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ecomassist.ae@gmail.com">ecomassist.ae@gmail.com</a></li>
+          <li><a href="services.html">Get a VA</a></li>
+          <li><a href="ai-assistant.html">Free Analysis</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EcomAssist. All rights reserved.</p>
+      <p>Built for Amazon & Noon Sellers</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script src="../js/navbar.js"></script>
+<script>
+  // Character counters
+  const titleInput = document.getElementById('productTitle');
+  const descInput  = document.getElementById('productDesc');
+  if (titleInput) titleInput.addEventListener('input', () => {
+    document.getElementById('titleCount').textContent = titleInput.value.length;
+  });
+  if (descInput) descInput.addEventListener('input', () => {
+    document.getElementById('descCount').textContent = descInput.value.length;
+  });
+
+  // Loading step animation
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  if (analyzeBtn) {
+    analyzeBtn.addEventListener('click', () => {
+      document.getElementById('emptyState').style.display = 'none';
+      ['ls1','ls2','ls3','ls4'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('active','done');
+        setTimeout(() => {
+          el.classList.add('active');
+          el.textContent = el.textContent.replace('⏳','✓');
+        }, i * 400);
+      });
+    });
+  }
+
+  // Score circle animation
+  function animateScoreCircle(score) {
+    const circle = document.getElementById('scoreCircle');
+    if (!circle) return;
+    const circumference = 2 * Math.PI * 50;
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference;
+    const color = score >= 75 ? '#22c55e' : score >= 50 ? '#f59e0b' : '#ef4444';
+    circle.style.stroke = color;
+    setTimeout(() => {
+      circle.style.strokeDashoffset = circumference - (score / 100) * circumference;
+    }, 100);
+  }
+
+  // Watch scoreValue for changes and animate circle
+  const scoreEl = document.getElementById('scoreValue');
+  if (scoreEl) {
+    new MutationObserver(() => {
+      const val = parseInt(scoreEl.textContent);
+      if (!isNaN(val)) animateScoreCircle(val);
+    }).observe(scoreEl, { childList: true });
+  }
+</script>
+
+<!-- Chatbot Widget -->
+<link rel="stylesheet" href="../css/chatbot.css" />
+<button id="chatbot-toggle" aria-label="Open chat">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+</button>
+<div id="chatbot-window" role="dialog" aria-label="Chat with EcomAssist">
+  <div id="chatbot-header">
+    <div class="bot-avatar">🤖</div>
+    <div class="bot-info">
+      <div class="bot-name">EcomAssist Bot</div>
+      <div class="bot-status">● Online</div>
+    </div>
+    <button id="chatbot-close" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chatbot-messages"></div>
+  <div id="chatbot-options"></div>
+</div>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>
+
+
+
