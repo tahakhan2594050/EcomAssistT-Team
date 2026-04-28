@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services – EcomAssist</title>
+  <link rel="icon" type="image/png" href="../images/2CON (1).png" />
+  <script>
+    (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('ecom-theme') || 'dark'); })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/services.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">
+        <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+        <img src="../images/dark (2).png"  alt="EcomAssist" class="logo-dark"  />
+      </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-assistant.html">AI Assistant</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+      <a href="login.html" class="btn btn-primary nav-cta-btn">Try AI Free</a>
+      <a href="login.html" class="btn btn-outline nav-cta-btn" style="padding:10px 22px;font-size:14px;">Sign In</a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="ai-assistant.html">AI Assistant</a>
+  <a href="services.html">Services</a>
+  <a href="login.html" class="btn btn-primary">Try AI Free</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero-services bg-animated">
+  <div class="container text-center">
+    <div class="section-label fade-up">💼 Virtual Assistant Services</div>
+    <h1 class="section-title fade-up delay-1">
+      Virtual Assistant Services for <span class="gradient-text">E-commerce Sellers</span>
+    </h1>
+    <p class="section-subtitle fade-up delay-2" style="margin:0 auto 36px;">
+      Stop doing everything yourself. Our pre-vetted e-commerce VAs handle your Amazon and Noon operations so you can focus on scaling your business — not managing it.
+    </p>
+    <button class="btn btn-primary btn-lg fade-up delay-3" onclick="openModal('vaModal')">
+      👥 Get Your Virtual Assistant
+    </button>
+  </div>
+</section>
+
+<!-- VA ROLES -->
+<section class="section">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">What Our VAs Do</div>
+      <h2 class="section-title">Every Role You Need to <span class="gradient-text">Run Your Store</span></h2>
+      <p class="section-subtitle">From listings to logistics — our VAs cover every aspect of your e-commerce operations.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card fade-up delay-1">
+        <div class="role-icon-wrap">📝</div>
+        <h3>Product Listing & Optimization</h3>
+        <p>SEO-optimized titles, bullet points, descriptions, and A+ content creation for Amazon and Noon.</p>
+        <ul class="role-features">
+          <li>Keyword research & integration</li>
+          <li>Title & description writing</li>
+          <li>A+ / Enhanced content</li>
+          <li>Image alt-text optimization</li>
+        </ul>
+      </div>
+      <div class="role-card fade-up delay-2">
+        <div class="role-icon-wrap">💬</div>
+        <h3>Customer Support</h3>
+        <p>Professional, fast responses to buyer messages, reviews, and returns — protecting your seller metrics.</p>
+        <ul class="role-features">
+          <li>Buyer message management</li>
+          <li>Review monitoring & responses</li>
+          <li>Return & refund handling</li>
+          <li>Feedback removal requests</li>
+        </ul>
+      </div>
+      <div class="role-card fade-up delay-3">
+        <div class="role-icon-wrap">📦</div>
+        <h3>Order Management</h3>
+        <p>End-to-end order processing, tracking, and fulfillment coordination for FBA, FBM, FBN, and FBP.</p>
+        <ul class="role-features">
+          <li>Order processing & tracking</li>
+          <li>Inventory monitoring</li>
+          <li>Shipment coordination</li>
+          <li>FBA/FBM reconciliation</li>
+        </ul>
+      </div>
+      <div class="role-card fade-up delay-4">
+        <div class="role-icon-wrap">🔍</div>
+        <h3>Product Research</h3>
+        <p>Data-driven product sourcing and market analysis to find your next winning product.</p>
+        <ul class="role-features">
+          <li>Market & competitor analysis</li>
+          <li>Demand & trend research</li>
+          <li>Supplier sourcing</li>
+          <li>Profitability calculations</li>
+        </ul>
+      </div>
+      <div class="role-card fade-up delay-1">
+        <div class="role-icon-wrap">🏪</div>
+        <h3>Store Management</h3>
+        <p>Full account health monitoring, performance optimization, and compliance management.</p>
+        <ul class="role-features">
+          <li>Account health monitoring</li>
+          <li>Policy compliance checks</li>
+          <li>Pricing strategy management</li>
+          <li>Performance reporting</li>
+        </ul>
+      </div>
+      <div class="role-card fade-up delay-2">
+        <div class="role-icon-wrap">📣</div>
+        <h3>Marketing Support</h3>
+        <p>PPC campaign management, promotions, and brand-building strategies to drive more traffic and sales.</p>
+        <ul class="role-features">
+          <li>Amazon PPC management</li>
+          <li>Deals & promotions setup</li>
+          <li>Brand store management</li>
+          <li>Social media content</li>
+        </ul>
+      </div>
+    </div>
+    <div class="roles-img fade-up" style="margin-top:40px;">
+      <div class="img-box" style="min-height:220px;">
+        <img src="../images/kkt (6).png" alt="VA Work Illustration" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section dark-section">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Our Specialists</div>
+      <h2 class="section-title">The Team <span class="gradient-text">Behind Your Success</span></h2>
+      <p class="section-subtitle">Experienced professionals ready to plug into your workflow from day one.</p>
+    </div>
+    <div class="services-team-grid">
+      <div class="svc-team-card fade-up delay-1">
+        <div class="svc-team-ph">
+          <img src="../images/taha.png" alt="Muhammad Taha" />
+        </div>
+        <div class="svc-team-info">
+          <h3>Muhammad Taha</h3>
+          <div class="svc-role">Amazon FBA & Noon FBN Specialist</div>
+          <p>Expert in FBA logistics, inventory management, and Noon FBN operations across MENA markets.</p>
+        </div>
+      </div>
+      <div class="svc-team-card fade-up delay-2">
+        <div class="svc-team-ph">
+          <img src="../images/faseeh.png" alt="Muhammad Faseeh" />
+        </div>
+        <div class="svc-team-info">
+          <h3>Muhammad Faseeh</h3>
+          <div class="svc-role">Shopify Store Builder</div>
+          <p>Builds high-converting Shopify stores with custom themes, apps, and optimized checkout flows.</p>
+        </div>
+      </div>
+      <div class="svc-team-card fade-up delay-3">
+        <div class="svc-team-ph">
+          <img src="../images/kamran.png" alt="Kamran Ahmed" />
+        </div>
+        <div class="svc-team-info">
+          <h3>Kamran Ahmed</h3>
+          <div class="svc-role">Amazon FBM & Noon FBP Specialist</div>
+          <p>Manages FBM and FBP operations, shipping logistics, and seller performance metrics at scale.</p>
+        </div>
+      </div>
+      <div class="svc-team-card fade-up delay-4">
+        <div class="svc-team-ph">
+          <img src="../images/irti.png" alt="Muhammad Irtaza" />
+        </div>
+        <div class="svc-team-info">
+          <h3>Muhammad Irtaza</h3>
+          <div class="svc-role">Operations Manager</div>
+          <p>Oversees all client operations, VA coordination, and ensures seamless delivery of every project.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="section svc-cta-section bg-animated">
+  <div class="container text-center">
+    <div class="fade-up">
+      <div class="section-label">Ready to Scale?</div>
+      <h2 class="section-title">Start with a <span class="gradient-text">Dedicated VA Today</span></h2>
+      <p class="section-subtitle" style="margin:0 auto 36px;">
+        No long-term contracts. No training required. Just experienced e-commerce professionals ready to work.
+      </p>
+      <button class="btn btn-primary btn-lg" onclick="openModal('vaModal')">
+        📅 Get Your Virtual Assistant
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="../images/light__2___1_-removebg-preview.png" alt="EcomAssist" class="logo-light" />
+          <img src="../images/dark (2).png"  alt="EcomAssist" class="logo-dark"  />
+        </div>
+        <p>AI-powered listing optimization and expert virtual assistant services for Amazon and Noon sellers.</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/share/189Ni6rwu5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ecom_assist?igsh=MXU0NHV0b2s1dXozbg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCILcGgYy5WKiaVl1vzWjqwQ" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="ai-assistant.html">AI Assistant</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Listing Optimization</a></li>
+          <li><a href="services.html">Customer Support</a></li>
+          <li><a href="services.html">Order Management</a></li>
+          <li><a href="services.html">Product Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ecomassist.ae@gmail.com">ecomassist.ae@gmail.com</a></li>
+          <li><a href="services.html">Get a VA</a></li>
+          <li><a href="ai-assistant.html">Free Analysis</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EcomAssist. All rights reserved.</p>
+      <p>Built for Amazon & Noon Sellers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- VA MODAL -->
+<div class="modal-overlay" id="vaModal">
+  <div class="modal va-modal">
+
+    <!-- Left branding panel -->
+    <div class="va-modal-left">
+      <div class="va-modal-left-inner">
+        <div class="va-modal-badge">💼 Virtual Assistant</div>
+        <h2 class="va-modal-title">Get Your Dedicated VA <span>Today</span></h2>
+        <p class="va-modal-sub">Pre-vetted e-commerce specialists ready to plug into your workflow from day one.</p>
+
+        <div class="va-modal-perks">
+          <div class="va-perk">
+            <div class="va-perk-icon">⚡</div>
+            <div>
+              <div class="va-perk-title">Start in 48 Hours</div>
+              <div class="va-perk-desc">No lengthy onboarding process</div>
+            </div>
+          </div>
+          <div class="va-perk">
+            <div class="va-perk-icon">🎯</div>
+            <div>
+              <div class="va-perk-title">Platform Experts</div>
+              <div class="va-perk-desc">Amazon FBA, FBM, Noon FBN & FBP</div>
+            </div>
+          </div>
+          <div class="va-perk">
+            <div class="va-perk-icon">🔒</div>
+            <div>
+              <div class="va-perk-title">No Long Contracts</div>
+              <div class="va-perk-desc">Flexible, cancel anytime</div>
+            </div>
+          </div>
+          <div class="va-perk">
+            <div class="va-perk-icon">📊</div>
+            <div>
+              <div class="va-perk-title">500+ Listings Done</div>
+              <div class="va-perk-desc">Proven results across MENA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="va-modal-reply">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          We reply within 24 hours
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="va-modal-right">
+      <button class="modal-close va-modal-close" onclick="closeModal('vaModal')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="va-form-header">
+        <h3>Tell us about your needs</h3>
+        <p>Fill in the details and we'll match you with the right VA.</p>
+      </div>
+
+      <form id="vaContactForm" novalidate class="va-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Muhammad Ali" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="staffCount">VAs Needed</label>
+            <select id="staffCount" name="staffCount">
+              <option value="1">1 VA</option>
+              <option value="2">2 VAs</option>
+              <option value="3-5">3–5 VAs</option>
+              <option value="5+">5+ VAs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="services">Service Required</label>
+            <select id="services" name="services">
+              <option value="Listing Optimization">Listing Optimization</option>
+<option value="Customer Support">Customer Support</option>
+<option value="Order Management">Order Management</option>
+<option value="Product Research">Product Research</option>
+<option value="Store Management">Store Management</option>
+<option value="Marketing Support">Marketing Support</option>
+<option value="Full Store Management">Full Store Management</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="companyDetails">Store / Business Details</label>
+          <input type="text" id="companyDetails" name="companyDetails" placeholder="e.g. Amazon UAE seller, 200+ SKUs, electronics niche" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Anything else we should know?</label>
+          <textarea id="message" name="message" rows="3" placeholder="Current challenges, specific requirements, timeline..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary va-submit">
+          Send Request
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/script.js"></script>
+<script src="../js/navbar.js"></script>
+
+<!-- Chatbot Widget -->
+<link rel="stylesheet" href="../css/chatbot.css" />
+<button id="chatbot-toggle" aria-label="Open chat">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+</button>
+<div id="chatbot-window" role="dialog" aria-label="Chat with EcomAssist">
+  <div id="chatbot-header">
+    <div class="bot-avatar">🤖</div>
+    <div class="bot-info">
+      <div class="bot-name">EcomAssist Bot</div>
+      <div class="bot-status">● Online</div>
+    </div>
+    <button id="chatbot-close" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chatbot-messages"></div>
+  <div id="chatbot-options"></div>
+</div>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>
+
+
+
